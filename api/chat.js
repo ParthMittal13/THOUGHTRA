@@ -5,6 +5,17 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  if (typeof req.body === 'undefined') {
+    await new Promise((resolve) => {
+      let raw = '';
+      req.on('data', chunk => raw += chunk);
+      req.on('end', () => {
+        try { req.body = JSON.parse(raw); } catch { req.body = {}; }
+        resolve();
+      });
+    });
+  }
+
   try {
     const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
