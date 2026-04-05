@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thoughtra — Gift with Intention</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF7F2;
+      --warm-white: #FFF9F0;
+      --ink: #1C1814;
+      --ink-light: #4A3F35;
+      --amber: #C8892A;
+      --amber-light: #F0C060;
+      --sage: #7A9E7E;
+      --blush: #E8C4B0;
+      --card-bg: #FFFDF8;
+      --border: #E8E0D4;
+      --shadow: rgba(28,24,20,0.08);
+    }
+
+    html, body { height: 100%; background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    /* ── SCREENS ── */
+    .screen { display: none; min-height: 100vh; flex-direction: column; }
+    .screen.active { display: flex; }
+
+    /* ── LANDING ── */
+    #landing { align-items: center; justify-content: center; padding: 2rem; position: relative; overflow: hidden; }
+    .bg-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35; pointer-events: none; }
+    .orb1 { width: 500px; height: 500px; background: #F0C060; top: -100px; right: -100px; animation: drift1 12s ease-in-out infinite; }
+    .orb2 { width: 400px; height: 400px; background: #E8C4B0; bottom: -80px; left: -80px; animation: drift2 15s ease-in-out infinite; }
+    .orb3 { width: 300px; height: 300px; background: #7A9E7E; top: 40%; left: 30%; animation: drift3 18s ease-in-out infinite; opacity: 0.18; }
+    @keyframes drift1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,40px)} }
+    @keyframes drift2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,-30px)} }
+    @keyframes drift3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-20px,20px)} }
+
+    .landing-content { position: relative; z-index: 1; text-align: center; max-width: 600px; animation: fadeUp 1s ease both; }
+    .logo-mark { font-family: 'Playfair Display', serif; font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--amber); margin-bottom: 2rem; }
+    .landing-headline { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 4.5rem); line-height: 1.15; margin-bottom: 1.5rem; }
+    .landing-headline em { font-style: italic; color: var(--amber); }
+    .landing-sub { font-size: 1.05rem; color: var(--ink-light); line-height: 1.7; margin-bottom: 2.5rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .landing-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .cta-btn { background: var(--ink); color: var(--cream); border: none; padding: 1rem 2.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.05em; border-radius: 100px; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .cta-btn::after { content: ''; position: absolute; inset: 0; background: var(--amber); transform: translateX(-100%); transition: transform 0.4s ease; z-index: 0; }
+    .cta-btn:hover::after { transform: translateX(0); }
+    .cta-btn span { position: relative; z-index: 1; }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--shadow); }
+    .cta-btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+    .cta-btn.secondary::after { background: var(--ink); }
+    .cta-btn.secondary:hover span { color: var(--cream); }
+    .trust-line { margin-top: 2rem; font-size: 0.8rem; color: var(--ink-light); opacity: 0.6; letter-spacing: 0.05em; }
+
+    /* ── APP HEADER ── */
+    .app-header { padding: 1.2rem 2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: var(--warm-white); position: sticky; top: 0; z-index: 100; }
+    .app-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ink); cursor: pointer; }
+    .app-logo span { color: var(--amber); }
+    .header-right { display: flex; align-items: center; gap: 0.75rem; }
+    .icon-btn { background: transparent; border: 1px solid var(--border); color: var(--ink-light); padding: 0.4rem 1rem; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 0.4rem; }
+    .icon-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .progress-bar-wrap { flex: 1; max-width: 260px; margin: 0 1.5rem; }
+    .progress-track { height: 3px; background: var(--border); border-radius: 10px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--amber), var(--amber-light)); border-radius: 10px; transition: width 0.5s ease; width: 0%; }
+    .step-label { font-size: 0.72rem; color: var(--ink-light); margin-top: 0.35rem; opacity: 0.7; }
+
+    /* ── MY PEOPLE SCREEN ── */
+    #people-screen { background: var(--cream); }
+    .people-main { flex: 1; max-width: 760px; width: 100%; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .people-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
+    .people-title { font-family: 'Playfair Display', serif; font-size: 2rem; }
+    .people-title span { color: var(--amber); font-style: italic; }
+    .new-person-btn { background: var(--ink); color: var(--cream); border: none; padding: 0.65rem 1.4rem; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+    .new-person-btn:hover { background: var(--amber); }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 1.75rem; }
+    .tab { padding: 0.75rem 1.5rem; font-size: 0.9rem; color: var(--ink-light); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; background: none; border-top: none; border-left: none; border-right: none; font-family: 'DM Sans', sans-serif; }
+    .tab.active { color: var(--ink); border-bottom-color: var(--amber); font-weight: 500; }
+
+    /* People grid */
+    .people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .person-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; cursor: pointer; transition: all 0.25s; animation: fadeUp 0.4s ease both; }
+    .person-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px var(--shadow); border-color: var(--amber); }
+    .person-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--cream); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.75rem; }
+    .person-name { font-weight: 500; font-size: 1rem; margin-bottom: 0.25rem; }
+    .person-meta { font-size: 0.78rem; color: var(--ink-light); opacity: 0.8; margin-bottom: 0.5rem; }
+    .person-tag { display: inline-block; font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 100px; background: var(--warm-white); border: 1px solid var(--border); color: var(--ink-light); }
+    .tag-friend { background: #EEF6EF; border-color: #7A9E7E; color: #3D6B41; }
+    .tag-family { background: #FDF0E8; border-color: #C8892A; color: #8B5E1A; }
+    .tag-partner { background: #F9E8EE; border-color: #C87A8A; color: #8B3A4A; }
+    .tag-colleague { background: #E8EEF9; border-color: #7A8AC8; color: #3A4A8B; }
+
+    .empty-state { text-align: center; padding: 4rem 2rem; color: var(--ink-light); }
+    .empty-state .big-emoji { font-size: 3rem; margin-bottom: 1rem; }
+    .empty-state p { font-size: 0.95rem; line-height: 1.6; max-width: 280px; margin: 0 auto; }
+
+    /* ── CHAT SCREEN ── */
+    #chat-screen { }
+    .app-main { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 2.5rem 1.5rem; }
+    .conversation-wrap { width: 100%; max-width: 680px; }
+
+    /* Messages */
+    .messages { display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 1.5rem; }
+    .msg { display: flex; gap: 0.75rem; animation: fadeUp 0.4s ease both; }
+    .msg.user { flex-direction: row-reverse; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+    .avatar.ai { background: var(--ink); color: var(--cream); font-family: 'Playfair Display', serif; font-size: 0.85rem; }
+    .avatar.user-av { background: var(--amber); color: white; font-size: 0.85rem; }
+    .bubble { max-width: 80%; padding: 1rem 1.25rem; border-radius: 18px; font-size: 0.95rem; line-height: 1.65; }
+    .msg.ai .bubble { background: var(--card-bg); border: 1px solid var(--border); border-top-left-radius: 4px; color: var(--ink); box-shadow: 0 2px 12px var(--shadow); }
+    .msg.user .bubble { background: var(--ink); color: var(--cream); border-top-right-radius: 4px; }
+    .typing-indicator { display: flex; gap: 4px; align-items: center; padding: 1rem 1.25rem; }
+    .typing-dot { width: 7px; height: 7px; background: var(--amber); border-radius: 50%; animation: typingBounce 1.2s ease infinite; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingBounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-8px)} }
+
+    /* Input */
+    .input-area { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 1rem 1.25rem; box-shadow: 0 4px 20px var(--shadow); display: flex; gap: 0.75rem; align-items: flex-end; }
+    .input-area textarea { flex: 1; border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 300; color: var(--ink); resize: none; outline: none; line-height: 1.5; max-height: 120px; min-height: 24px; }
+    .input-area textarea::placeholder { color: var(--ink-light); opacity: 0.5; }
+    .send-btn { background: var(--ink); color: var(--cream); border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; flex-shrink: 0; }
+    .send-btn:hover { background: var(--amber); transform: scale(1.05); }
+    .send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* Brief card */
+    .brief-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; margin: 1rem 0; box-shadow: 0 4px 24px var(--shadow); animation: fadeUp 0.5s ease both; }
+    .brief-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--ink); border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+    .brief-section { margin-bottom: 1.25rem; }
+    .brief-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); font-weight: 500; margin-bottom: 0.35rem; }
+    .brief-value { font-size: 0.95rem; color: var(--ink); line-height: 1.6; }
+
+    /* Brief actions */
+    .brief-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .brief-action-btn { display: flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1.1rem; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: all 0.2s; border: 1px solid var(--border); background: var(--warm-white); color: var(--ink-light); }
+    .brief-action-btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+    .brief-action-btn.primary { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+    .brief-action-btn.primary:hover { background: var(--amber); border-color: var(--amber); }
+
+    /* Save modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(28,24,20,0.5); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1.5rem; animation: fadeIn 0.2s ease; }
+    .modal { background: var(--card-bg); border-radius: 20px; padding: 2rem; max-width: 420px; width: 100%; box-shadow: 0 20px 60px rgba(28,24,20,0.2); animation: fadeUp 0.3s ease; }
+    .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .modal p { font-size: 0.9rem; color: var(--ink-light); margin-bottom: 1.5rem; line-height: 1.5; }
+    .modal-field { margin-bottom: 1rem; }
+    .modal-field label { display: block; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.4rem; font-weight: 500; }
+    .modal-input { width: 100%; border: 1px solid var(--border); background: var(--warm-white); border-radius: 10px; padding: 0.65rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--ink); outline: none; transition: border-color 0.2s; }
+    .modal-input:focus { border-color: var(--amber); }
+    .tag-select { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag-option { padding: 0.4rem 0.9rem; border-radius: 100px; font-size: 0.82rem; cursor: pointer; border: 1px solid var(--border); background: var(--warm-white); color: var(--ink-light); transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+    .tag-option.selected { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+    .modal-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .modal-btn { flex: 1; padding: 0.75rem; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.2s; border: none; }
+    .modal-btn.cancel { background: var(--warm-white); color: var(--ink-light); border: 1px solid var(--border); }
+    .modal-btn.save { background: var(--ink); color: var(--cream); }
+    .modal-btn.save:hover { background: var(--amber); }
+
+    /* Validator */
+    .validator-section { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .validator-section h4 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.75rem; }
+    .validator-input-row { display: flex; gap: 0.5rem; }
+    .validator-input { flex: 1; border: 1px solid var(--border); background: var(--warm-white); border-radius: 10px; padding: 0.65rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--ink); outline: none; transition: border-color 0.2s; }
+    .validator-input:focus { border-color: var(--amber); }
+    .validate-btn { background: var(--amber); color: white; border: none; padding: 0.65rem 1.25rem; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .validate-btn:hover { background: var(--ink); }
+    .validate-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .validation-result { margin-top: 1rem; padding: 1rem; background: var(--warm-white); border-radius: 12px; border: 1px solid var(--border); font-size: 0.9rem; line-height: 1.6; animation: fadeUp 0.4s ease both; }
+
+    /* Toast */
+    .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--cream); padding: 0.75rem 1.5rem; border-radius: 100px; font-size: 0.85rem; z-index: 300; animation: toastIn 0.3s ease; white-space: nowrap; }
+    @keyframes toastIn { from{opacity:0;transform:translateX(-50%) translateY(10px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    .hidden { display: none !important; }
+    @media(max-width:600px){ .progress-bar-wrap{display:none} .landing-headline{font-size:2.4rem} .app-main{padding:1.5rem 1rem} .people-grid{grid-template-columns:1fr 1fr} }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ LANDING ══════════════ -->
+<section id="landing" class="screen active" style="min-height:100vh;display:flex;flex-direction:column;">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+  <div class="landing-content" style="position:relative;z-index:1;text-align:center;max-width:600px;animation:fadeUp 1s ease both;margin:auto;padding:2rem;">
+    <div class="logo-mark">Thoughtra</div>
+    <h1 class="landing-headline">Stop guessing.<br/>Start <em>knowing</em><br/>what to gift.</h1>
+    <p class="landing-sub">Thoughtra doesn't show you products. It helps you understand the person — so you can choose a gift that actually means something.</p>
+    <div class="landing-btns">
+      <button class="cta-btn" onclick="goToChat()"><span>Find the right gift →</span></button>
+      <button class="cta-btn secondary" onclick="goToPeople()"><span>My People</span></button>
+    </div>
+    <p class="trust-line">No sign-up · No product catalog · Just clarity</p>
+  </div>
+</section>
+
+<!-- ══════════════ MY PEOPLE ══════════════ -->
+<div id="people-screen" class="screen">
+  <header class="app-header">
+    <div class="app-logo" onclick="goToLanding()">Thought<span>ra</span></div>
+    <div class="header-right">
+      <button class="icon-btn" onclick="goToChat()">＋ New Gift Session</button>
+    </div>
+  </header>
+  <div class="people-main">
+    <div class="people-header">
+      <div class="people-title">My <span>People</span></div>
+      <button class="new-person-btn" onclick="goToChat()">＋ Add Person</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('all', this)">All</button>
+      <button class="tab" onclick="switchTab('friends', this)">Friends</button>
+      <button class="tab" onclick="switchTab('family', this)">Family</button>
+      <button class="tab" onclick="switchTab('partner', this)">Partner</button>
+      <button class="tab" onclick="switchTab('colleague', this)">Colleagues</button>
+    </div>
+    <div class="people-grid" id="peopleGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════ CHAT ══════════════ -->
+<div id="chat-screen" class="screen">
+  <header class="app-header">
+    <div class="app-logo" onclick="goToLanding()">Thought<span>ra</span></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="step-label" id="stepLabel">Getting started...</div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" onclick="goToPeople()">👥 My People</button>
+      <button class="icon-btn" onclick="restartChat()">↺ Restart</button>
+    </div>
+  </header>
+  <main class="app-main">
+    <div class="conversation-wrap">
+      <div class="messages" id="messages"></div>
+      <div id="briefContainer"></div>
+      <div class="input-area" id="inputArea">
+        <textarea id="userInput" placeholder="Type your answer..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ══════════════ SAVE MODAL ══════════════ -->
+<div class="modal-overlay hidden" id="saveModal">
+  <div class="modal">
+    <h3>Save to My People</h3>
+    <p>Save this brief so you can come back to it anytime before gifting.</p>
+    <div class="modal-field">
+      <label>Recipient Name</label>
+      <input class="modal-input" id="saveNameInput" placeholder="e.g. Priya, Dad, Arjun..." />
+    </div>
+    <div class="modal-field">
+      <label>Relationship</label>
+      <div class="tag-select" id="tagSelect">
+        <button class="tag-option" onclick="selectTag(this,'friend')">👋 Friend</button>
+        <button class="tag-option" onclick="selectTag(this,'family')">🏠 Family</button>
+        <button class="tag-option" onclick="selectTag(this,'partner')">💛 Partner</button>
+        <button class="tag-option" onclick="selectTag(this,'colleague')">💼 Colleague</button>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeSaveModal()">Cancel</button>
+      <button class="modal-btn save" onclick="confirmSave()">Save Profile</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+const STEPS = [
+  { progress: 10,  label: "Who are we gifting?" },
+  { progress: 30,  label: "Understanding them..." },
+  { progress: 50,  label: "Your relationship..." },
+  { progress: 70,  label: "The occasion..." },
+  { progress: 85,  label: "Final details..." },
+  { progress: 100, label: "Your gift brief is ready!" },
+];
+
+let state = {
+  step: 0,
+  history: [],
+  recipientName: "",
+  currentBrief: null,
+  isLoading: false,
+  selectedTag: "",
+  currentTab: "all",
+};
+
+const SYSTEM_PROMPT = `You are Thoughtra, a warm and insightful gifting advisor. You help people feel confident about choosing meaningful gifts.
+
+Your goal is to understand the gift recipient deeply through a natural conversation — NOT to recommend products. You help users arrive at a "Gift Direction Brief": a thoughtful description of what kind of gift would resonate with the recipient.
+
+CONVERSATION FLOW:
+1. First, ask who the gift is for and the occasion (keep it warm and conversational).
+2. Then ask 3-4 targeted questions about:
+   - The recipient's personality, interests, current life phase
+   - The relationship between giver and recipient
+   - Budget range and any constraints
+   - Any recent significant events in the recipient's life
+3. After gathering enough context (usually 4-5 exchanges), generate a "Gift Direction Brief" in this EXACT JSON format:
+
+{
+  "type": "brief",
+  "recipientName": "name",
+  "occasion": "occasion",
+  "personalitySnapshot": "2-3 sentence description of the recipient's personality and what drives them",
+  "relationshipDynamic": "What this gift needs to communicate about the relationship",
+  "giftDirection": "The core direction — what KIND of gift would resonate (NOT specific products)",
+  "emotionalGoal": "What feeling should the recipient have when they open this gift?",
+  "thingsToAvoid": "What would feel generic or miss the mark for this person",
+  "budgetContext": "How to think about budget for this person"
+}
+
+IMPORTANT RULES:
+- Be warm, empathetic, conversational — like a wise friend, not a form
+- Ask ONE question at a time
+- Never suggest specific products
+- When generating the brief, output ONLY the JSON, nothing else
+- Keep questions concise but thoughtful
+- Use the recipient's name once you know it`;
+
+// ══════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goToLanding() { showScreen('landing'); }
+
+function goToPeople() {
+  showScreen('people-screen');
+  renderPeopleGrid(state.currentTab);
+}
+
+function goToChat(preloadedPerson = null) {
+  showScreen('chat-screen');
+  if (preloadedPerson) {
+    loadPersonBrief(preloadedPerson);
+  } else {
+    startFreshChat();
+  }
+}
+
+// ══════════════════════════════════════════
+//  PEOPLE / LOCALSTORAGE
+// ══════════════════════════════════════════
+function getPeople() {
+  try { return JSON.parse(localStorage.getItem('thoughtra_people') || '[]'); } catch { return []; }
+}
+
+function savePeople(arr) {
+  localStorage.setItem('thoughtra_people', JSON.stringify(arr));
+}
+
+function renderPeopleGrid(tab = 'all') {
+  const grid = document.getElementById('peopleGrid');
+  let people = getPeople();
+  if (tab !== 'all') people = people.filter(p => p.tag === tab);
+
+  if (people.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="big-emoji">🎁</div>
+        <p>${tab === 'all' ? "No saved profiles yet. Start a gift session to build your first one." : `No ${tab} profiles yet.`}</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = people.map((p, i) => `
+    <div class="person-card" onclick="openPersonBrief(${i}, '${tab}')">
+      <div class="person-avatar">${p.name[0].toUpperCase()}</div>
+      <div class="person-name">${p.name}</div>
+      <div class="person-meta">${p.occasion} · Saved ${formatDate(p.savedAt)}</div>
+      <span class="person-tag tag-${p.tag}">${tagLabel(p.tag)}</span>
+    </div>
+  `).join('');
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  state.currentTab = tab;
+  renderPeopleGrid(tab);
+}
+
+function tagLabel(tag) {
+  return { friend: '👋 Friend', family: '🏠 Family', partner: '💛 Partner', colleague: '💼 Colleague' }[tag] || tag;
+}
+
+function formatDate(ts) {
+  const d = new Date(ts);
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+}
+
+function openPersonBrief(index, tab) {
+  let people = getPeople();
+  if (tab !== 'all') people = people.filter(p => p.tag === tab);
+  const person = people[index];
+  if (!person) return;
+  showScreen('chat-screen');
+  loadPersonBrief(person);
+}
+
+function loadPersonBrief(person) {
+  // Clear chat
+  document.getElementById('messages').innerHTML = '';
+  document.getElementById('briefContainer').innerHTML = '';
+  document.getElementById('inputArea').classList.add('hidden');
+  state.history = person.history || [];
+  state.currentBrief = person.brief;
+  state.recipientName = person.name;
+
+  appendMessage('ai', `Welcome back! Here's your saved brief for <strong>${person.name}</strong> 👇`);
+  renderBrief(person.brief, true);
+  updateProgress(6);
+}
+
+// ══════════════════════════════════════════
+//  SAVE MODAL
+// ══════════════════════════════════════════
+function openSaveModal() {
+  document.getElementById('saveNameInput').value = state.recipientName || '';
+  document.getElementById('saveModal').classList.remove('hidden');
+}
+
+function closeSaveModal() {
+  document.getElementById('saveModal').classList.add('hidden');
+  state.selectedTag = '';
+  document.querySelectorAll('.tag-option').forEach(t => t.classList.remove('selected'));
+}
+
+function selectTag(el, tag) {
+  document.querySelectorAll('.tag-option').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+  state.selectedTag = tag;
+}
+
+function confirmSave() {
+  const name = document.getElementById('saveNameInput').value.trim();
+  if (!name) { showToast('Please enter a name'); return; }
+  if (!state.selectedTag) { showToast('Please select a relationship'); return; }
+
+  const people = getPeople();
+  const existingIdx = people.findIndex(p => p.name.toLowerCase() === name.toLowerCase());
+
+  const record = {
+    name,
+    tag: state.selectedTag,
+    occasion: state.currentBrief?.occasion || 'Gift',
+    brief: state.currentBrief,
+    history: state.history,
+    savedAt: Date.now(),
+  };
+
+  if (existingIdx >= 0) {
+    people[existingIdx] = record;
+    showToast(`Updated ${name}'s profile ✓`);
+  } else {
+    people.unshift(record);
+    showToast(`${name} saved to My People ✓`);
+  }
+
+  savePeople(people);
+  closeSaveModal();
+}
+
+// ══════════════════════════════════════════
+//  SHARE BRIEF
+// ══════════════════════════════════════════
+function shareBrief() {
+  if (!state.currentBrief) return;
+  const b = state.currentBrief;
+  const text = `🎁 Gift Direction Brief for ${b.recipientName}
+━━━━━━━━━━━━━━━━━━━━
+Occasion: ${b.occasion}
+Who they are: ${b.personalitySnapshot}
+What this gift needs to say: ${b.relationshipDynamic}
+Gift direction: ${b.giftDirection}
+Emotional goal: ${b.emotionalGoal}
+Avoid: ${b.thingsToAvoid}
+Budget: ${b.budgetContext}
+━━━━━━━━━━━━━━━━━━━━
+Made with Thoughtra`;
+
+  if (navigator.share) {
+    navigator.share({ title: `Gift Brief for ${b.recipientName}`, text });
+  } else {
+    navigator.clipboard.writeText(text).then(() => showToast('Brief copied to clipboard ✓'));
+  }
+}
+
+// ══════════════════════════════════════════
+//  CHAT
+// ══════════════════════════════════════════
+function startFreshChat() {
+  state = { ...state, step: 0, history: [], recipientName: "", currentBrief: null, isLoading: false };
+  document.getElementById('messages').innerHTML = '';
+  document.getElementById('briefContainer').innerHTML = '';
+  document.getElementById('inputArea').classList.remove('hidden');
+  document.getElementById('userInput').value = '';
+  updateProgress(0);
+  sendAIOpener();
+}
+
+function restartChat() { startFreshChat(); }
+
+async function sendAIOpener() {
+  updateProgress(0);
+  const opening = "Hey! I'm Thoughtra 👋 I'm here to help you choose a gift that truly resonates — not by showing you a product list, but by helping you understand the person.\n\nSo tell me — who are you gifting, and what's the occasion?";
+  appendMessage('ai', opening);
+  state.history.push({ role: 'assistant', content: opening });
+  updateProgress(1);
+}
+
+function appendMessage(role, text) {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  const avatar = document.createElement('div');
+  avatar.className = `avatar ${role === 'ai' ? 'ai' : 'user-av'}`;
+  avatar.textContent = role === 'ai' ? 'T' : '✦';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.innerHTML = text.replace(/\n/g, '<br/>');
+  div.appendChild(avatar);
+  div.appendChild(bubble);
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg ai'; div.id = 'typingIndicator';
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar ai'; avatar.textContent = 'T';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble typing-indicator';
+  bubble.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  div.appendChild(avatar); div.appendChild(bubble);
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+async function sendMessage() {
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text || state.isLoading) return;
+  input.value = ''; autoResize(input);
+  appendMessage('user', text);
+  state.history.push({ role: 'user', content: text });
+  await getAIResponse();
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+async function getAIResponse() {
+  state.isLoading = true;
+  document.getElementById('sendBtn').disabled = true;
+  showTyping();
+
+  try {
+    const response = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'anthropic/claude-sonnet-4-5',
+        max_tokens: 1000,
+        system: SYSTEM_PROMPT,
+        messages: state.history,
+      }),
+    });
+
+    const data = await response.json();
+    const raw = data.content?.[0]?.text || '';
+    removeTyping();
+
+    const jsonMatch = raw.match(/\{[\s\S]*"type"\s*:\s*"brief"[\s\S]*\}/);
+    if (jsonMatch) {
+      try {
+        const brief = JSON.parse(jsonMatch[0]);
+        state.currentBrief = brief;
+        state.recipientName = brief.recipientName;
+        renderBrief(brief, false);
+        updateProgress(6);
+        document.getElementById('inputArea').classList.add('hidden');
+        state.history.push({ role: 'assistant', content: raw });
+        return;
+      } catch(e) {}
+    }
+
+    appendMessage('ai', raw);
+    state.history.push({ role: 'assistant', content: raw });
+    state.step = Math.min(state.step + 1, STEPS.length - 2);
+    updateProgress(state.step + 1);
+
+  } catch (err) {
+    removeTyping();
+    appendMessage('ai', "Something went wrong — please try again.");
+  } finally {
+    state.isLoading = false;
+    document.getElementById('sendBtn').disabled = false;
+  }
+}
+
+// ══════════════════════════════════════════
+//  BRIEF RENDER
+// ══════════════════════════════════════════
+function renderBrief(brief, isLoaded) {
+  if (!isLoaded) {
+    appendMessage('ai', `I've gathered enough to understand ${brief.recipientName || 'the recipient'} really well. Here's your personalised Gift Direction Brief 👇`);
+  }
+
+  const container = document.getElementById('briefContainer');
+  container.innerHTML = `
+    <div class="brief-card">
+      <h3>🎁 Gift Direction Brief — ${brief.recipientName || 'Your Recipient'}</h3>
+
+      <div class="brief-section">
+        <div class="brief-label">Occasion</div>
+        <div class="brief-value">${brief.occasion || '—'}</div>
+      </div>
+      <div class="brief-section">
+        <div class="brief-label">Who they are</div>
+        <div class="brief-value">${brief.personalitySnapshot || '—'}</div>
+      </div>
+      <div class="brief-section">
+        <div class="brief-label">What this gift needs to say</div>
+        <div class="brief-value">${brief.relationshipDynamic || '—'}</div>
+      </div>
+      <div class="brief-section">
+        <div class="brief-label">Gift direction</div>
+        <div class="brief-value">${brief.giftDirection || '—'}</div>
+      </div>
+      <div class="brief-section">
+        <div class="brief-label">The emotional goal</div>
+        <div class="brief-value">${brief.emotionalGoal || '—'}</div>
+      </div>
+      <div class="brief-section">
+        <div class="brief-label">Avoid these</div>
+        <div class="brief-value">${brief.thingsToAvoid || '—'}</div>
+      </div>
+      <div class="brief-section">
+        <div class="brief-label">Budget context</div>
+        <div class="brief-value">${brief.budgetContext || '—'}</div>
+      </div>
+
+      <div class="brief-actions">
+        <button class="brief-action-btn primary" onclick="openSaveModal()">💾 Save to My People</button>
+        <button class="brief-action-btn" onclick="shareBrief()">🔗 Share Brief</button>
+        <button class="brief-action-btn" onclick="restartChat()">＋ New Gift</button>
+      </div>
+
+      <div class="validator-section">
+        <h4>Have a gift in mind? Check how well it fits ✦</h4>
+        <div class="validator-input-row">
+          <input class="validator-input" id="giftIdea" placeholder="e.g. A leather journal, cooking class, trip to Goa..." onkeydown="if(event.key==='Enter') validateGift()" />
+          <button class="validate-btn" id="validateBtn" onclick="validateGift()">Check fit →</button>
+        </div>
+        <div id="validationResult"></div>
+      </div>
+    </div>
+  `;
+
+  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ══════════════════════════════════════════
+//  GIFT VALIDATOR
+// ══════════════════════════════════════════
+async function validateGift() {
+  const idea = document.getElementById('giftIdea').value.trim();
+  if (!idea) return;
+  const btn = document.getElementById('validateBtn');
+  btn.disabled = true; btn.textContent = 'Analysing...';
+  const resultDiv = document.getElementById('validationResult');
+  resultDiv.innerHTML = '<div class="validation-result">Thinking about how well this fits...</div>';
+
+  const messages = [
+    ...state.history,
+    { role: 'user', content: `Based on everything we've discussed about ${state.recipientName || 'the recipient'}, how well would "${idea}" work as a gift? Give a confidence score out of 100 and explain why it does or doesn't fit. Also suggest one way to make it more personal. Keep it warm and conversational.` }
+  ];
+
+  try {
+    const response = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'anthropic/claude-sonnet-4-5', max_tokens: 1000, system: SYSTEM_PROMPT, messages }),
+    });
+    const data = await response.json();
+    const text = data.content?.[0]?.text || 'Could not evaluate. Please try again.';
+    resultDiv.innerHTML = `<div class="validation-result">${text.replace(/\n/g, '<br/>')}</div>`;
+  } catch {
+    resultDiv.innerHTML = '<div class="validation-result">Something went wrong. Please try again.</div>';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Check fit →';
+  }
+}
+
+// ══════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════
+function updateProgress(stepIndex) {
+  const s = STEPS[Math.min(stepIndex, STEPS.length - 1)];
+  document.getElementById('progressFill').style.width = s.progress + '%';
+  document.getElementById('stepLabel').textContent = s.label;
+}
+
+function showToast(msg) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2800);
+}
+</script>
+</body>
+</html>
